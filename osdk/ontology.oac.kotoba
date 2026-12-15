@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-irq
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.irqmarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-irq")
+  (:iri-base "https://itonami.cloud/ns/irq-market-entry-compliance#")
+
+  (class :irq-market-entry-compliance/StatutoryAuthority
+    (:extends [:kotoba/Resource])
+    (:implements [:irq-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :irq-market-entry-compliance/entityId)
+    (:required [:irq-market-entry-compliance/entityId :irq-market-entry-compliance/iso3Code :irq-market-entry-compliance/authorityNameAr :irq-market-entry-compliance/authorityNameEn :irq-market-entry-compliance/jurisdictionLevel :irq-market-entry-compliance/isActive :irq-market-entry-compliance/lastVerifiedAt])
+    (:invariant "Every StatutoryAuthority must have a non-empty iso3Code and jurisdictionLevel; isActive must be true before any registration can reference i")
+    (:meaning "governor"))
+
+  (class :irq-market-entry-compliance/MarketEntryRegistration
+    (:extends [:kotoba/Resource])
+    (:implements [:irq-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :irq-market-entry-compliance/entityId)
+    (:required [:irq-market-entry-compliance/entityId :irq-market-entry-compliance/registrationNumber :irq-market-entry-compliance/entityName :irq-market-entry-compliance/taxVerificationStatus :irq-market-entry-compliance/phase :irq-market-entry-compliance/submittedAt :irq-market-entry-compliance/isFlaggedForReview])
+    (:invariant "A MarketEntryRegistration cannot advance to the approval phase unless taxVerificationStatus is 'cr-verified' and no unresolved AuthorityMism")
+    (:meaning "governed-entity"))
+
+  (class :irq-market-entry-compliance/CultureCatalogEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:irq-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :irq-market-entry-compliance/entityId)
+    (:required [:irq-market-entry-compliance/entityId :irq-market-entry-compliance/iso3Code :irq-market-entry-compliance/category :irq-market-entry-compliance/nameAr :irq-market-entry-compliance/nameEn :irq-market-entry-compliance/summary :irq-market-entry-compliance/sourceUrl])
+    (:invariant "Phases must form a totally ordered sequence by sequenceOrder; no registration may skip a non-terminal phase.")
+    (:meaning "pipeline-controller"))
+
+  (class :irq-market-entry-compliance/GovernorPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:irq-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :irq-market-entry-compliance/entityId)
+    (:required [:irq-market-entry-compliance/entityId :irq-market-entry-compliance/phaseName :irq-market-entry-compliance/sequenceOrder :irq-market-entry-compliance/isTerminal :irq-market-entry-compliance/requiresAuditLedger])
+    (:invariant "Every AuditLedgerEntry must have isImmutable set to true and a non-null payloadHash; entries are append-only and cannot be modified.")
+    (:meaning "audit-trail"))
+
+  (class :irq-market-entry-compliance/AuthorityMismatch
+    (:extends [:kotoba/Resource])
+    (:implements [:irq-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :irq-market-entry-compliance/entityId)
+    (:required [:irq-market-entry-compliance/entityId :irq-market-entry-compliance/mismatchCode :irq-market-entry-compliance/federalAuthorityId :irq-market-entry-compliance/regionalAuthorityId :irq-market-entry-compliance/detectedAt :irq-market-entry-compliance/isResolved])
+    (:invariant "Every CultureCatalogEntry must have a non-empty sourceUrl and retrievedAt timestamp; summaries must state only what the cited source confirm")
+    (:meaning "provenance-guard"))
+
+  (class :irq-market-entry-compliance/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:irq-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :irq-market-entry-compliance/entityId)
+    (:required [:irq-market-entry-compliance/entityId :irq-market-entry-compliance/actionPerformed :irq-market-entry-compliance/actorId :irq-market-entry-compliance/occurredAt :irq-market-entry-compliance/payloadHash :irq-market-entry-compliance/isImmutable])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit record capturing a state transition or compliance decision in the market-entry pipeline."))
+
+  (relation :irq-market-entry-compliance/hasStatutoryAuthority
+    (:from :irq-market-entry-compliance/MarketEntryRegistration)
+    (:to :irq-market-entry-compliance/StatutoryAuthority)
+    (:foreign-key :irq-market-entry-compliance/entityId))
+
+  (relation :irq-market-entry-compliance/transitionsToPhase
+    (:from :irq-market-entry-compliance/MarketEntryRegistration)
+    (:to :irq-market-entry-compliance/GovernorPhase)
+    (:foreign-key :irq-market-entry-compliance/entityId))
+
+  (relation :irq-market-entry-compliance/involvesAuthorityMismatch
+    (:from :irq-market-entry-compliance/MarketEntryRegistration)
+    (:to :irq-market-entry-compliance/AuthorityMismatch)
+    (:foreign-key :irq-market-entry-compliance/entityId))
+
+  (relation :irq-market-entry-compliance/catalogsCultureEntry
+    (:from :irq-market-entry-compliance/StatutoryAuthority)
+    (:to :irq-market-entry-compliance/CultureCatalogEntry)
+    (:foreign-key :irq-market-entry-compliance/entityId))
+
+  (relation :irq-market-entry-compliance/recordsAuditEntry
+    (:from :irq-market-entry-compliance/GovernorPhase)
+    (:to :irq-market-entry-compliance/AuditLedgerEntry)
+    (:foreign-key :irq-market-entry-compliance/entityId))
+
+  (action :irq-market-entry-compliance/register-market-entry
+    (:target :irq-market-entry-compliance/MarketEntryRegistration)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new market-entry registration record and initiate the governor pipeline."))
+
+  (action :irq-market-entry-compliance/advance-governor-phase
+    (:target :irq-market-entry-compliance/MarketEntryRegistration)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transition a registration to the next phase in the compliance pipeline, writing an audit ledger entry."))
+
+  (action :irq-market-entry-compliance/flag-authority-mismatch
+    (:target :irq-market-entry-compliance/AuthorityMismatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a detected authority mismatch between federal and regional bodies for a registration."))
+
+  (action :irq-market-entry-compliance/verify-tax-status
+    (:target :irq-market-entry-compliance/MarketEntryRegistration)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Update the tax verification status of a registration after checking with the Companies Registration Directorate / Tasjeel."))
+
+  (action :irq-market-entry-compliance/ingest-culture-catalog-entry
+    (:target :irq-market-entry-compliance/CultureCatalogEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Add a new provenance-disciplined entry to the country-level regional-culture catalog."))
+
+)
