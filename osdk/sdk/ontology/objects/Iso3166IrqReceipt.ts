@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MarketEntryRegistration } from './MarketEntryRegistration.js';
-import type { CultureCatalogEntry } from './CultureCatalogEntry.js';
+import type { Iso3166IrqSchemeEntry } from './Iso3166IrqSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace StatutoryAuthority {
+export namespace Iso3166IrqReceipt {
   export type PropertyKeys =
-    | 'authorityNameAr'
-    | 'authorityNameEn'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'iso3Code'
-    | 'jurisdictionLevel'
-    | 'lastVerifiedAt'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly authority: $SingleLinkAccessor<MarketEntryRegistration>;
-    readonly catalogEntries: CultureCatalogEntry.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166IrqSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AuthorityNameAr'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly authorityNameAr: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'AuthorityNameEn'
-     */
-    readonly authorityNameEn: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,12 +58,6 @@ export namespace StatutoryAuthority {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -83,27 +70,39 @@ export namespace StatutoryAuthority {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Iso3Code'
+     *   display name: 'ReceiptId'
      */
-    readonly iso3Code: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionLevel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly jurisdictionLevel: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastVerifiedAt'
+     *   display name: 'RootCid'
      */
-    readonly lastVerifiedAt: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace StatutoryAuthority {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<StatutoryAuthority, StatutoryAuthority.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166IrqReceipt, Iso3166IrqReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StatutoryAuthority.Props = keyof StatutoryAuthority.Props,
-  > = $Osdk.Instance<StatutoryAuthority, OPTIONS, K>;
+    K extends keyof Iso3166IrqReceipt.Props = keyof Iso3166IrqReceipt.Props,
+  > = $Osdk.Instance<Iso3166IrqReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StatutoryAuthority.Props = keyof StatutoryAuthority.Props,
+    K extends keyof Iso3166IrqReceipt.Props = keyof Iso3166IrqReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface StatutoryAuthority extends $ObjectTypeDefinition {
+export interface Iso3166IrqReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'StatutoryAuthority';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166IrqReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: StatutoryAuthority.ObjectSet;
-    props: StatutoryAuthority.Props;
-    linksType: StatutoryAuthority.Links;
-    strictProps: StatutoryAuthority.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'StatutoryAuthority';
-    description: 'A federal or regional authority with legal jurisdiction over market-entry or procurement activities in Iraq.';
-    displayName: 'Statutory Authority';
+    objectSet: Iso3166IrqReceipt.ObjectSet;
+    props: Iso3166IrqReceipt.Props;
+    linksType: Iso3166IrqReceipt.Links;
+    strictProps: Iso3166IrqReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166IrqReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-IRQ.';
+    displayName: 'ISO3166-IRQ Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +160,24 @@ export interface StatutoryAuthority extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      authority: $ObjectMetadata.Link<MarketEntryRegistration, false>;
-      catalogEntries: $ObjectMetadata.Link<CultureCatalogEntry, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166IrqSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AuthorityNameAr'
+       *   display name: 'CanonicalTargetId'
        */
-      authorityNameAr: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AuthorityNameEn'
-       */
-      authorityNameEn: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,12 +193,6 @@ export interface StatutoryAuthority extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -213,27 +205,39 @@ export interface StatutoryAuthority extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Iso3Code'
+       *   display name: 'ReceiptId'
        */
-      iso3Code: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionLevel'
+       *   display name: 'RepositoryAnchorId'
        */
-      jurisdictionLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastVerifiedAt'
+       *   display name: 'RootCid'
        */
-      lastVerifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface StatutoryAuthority extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.StatutoryAuthority';
+    rid: 'ri.Iso3166IrqReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const StatutoryAuthority = {
+export const Iso3166IrqReceipt = {
   type: 'object',
-  apiName: 'StatutoryAuthority',
+  apiName: 'Iso3166IrqReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.StatutoryAuthority',
+    rid: 'ri.Iso3166IrqReceipt',
   },
-} satisfies StatutoryAuthority & { internalDoNotUseMetadata: { rid: string } } as StatutoryAuthority;
+} satisfies Iso3166IrqReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166IrqReceipt;
